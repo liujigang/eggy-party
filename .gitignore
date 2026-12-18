@@ -1,0 +1,14 @@
+.tools/
+build/
+.godot/
+.DS_Store
+*.keystore
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+UserSettings/
+MemoryCaptures/
+*.csproj
+*.sln
+.vs/

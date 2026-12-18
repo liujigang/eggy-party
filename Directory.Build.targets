@@ -1,0 +1,18 @@
+<Project>
+  <!-- Use the local XML documents alongside links to Unity's original DLLs only in the IDE. -->
+  <PropertyGroup Condition="'$(DesignTimeBuild)' == 'true' and '$(UnityProjectGenerator)' == 'Package'
+                            and '$(TargetFramework)' == 'netstandard2.1' and '$(UnityVersion)' != ''">
+    <_UnityDocs>$(MSBuildThisFileDirectory).tools/intellisense/$(UnityVersion)/</_UnityDocs>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_UnityDocs)' != ''">
+    <Reference Update="@(Reference)">
+      <!-- Editor scripts use .NET Framework facades. Keep them separate from the player reference assemblies. -->
+      <_XmlBase Condition="$([System.String]::Copy('%(HintPath)').EndsWith('/Managed/UnityEngine/%(Identity).dll'))
+                         or $([System.String]::Copy('%(HintPath)').EndsWith('/NetStandard/ref/2.1.0/netstandard.dll'))">$(_UnityDocs)%(Identity)</_XmlBase>
+      <_XmlBase Condition="$([System.String]::Copy('%(HintPath)').EndsWith('/unity-4.8-api/%(Identity).dll'))">$(_UnityDocs)unity-4.8-api/%(Identity)</_XmlBase>
+    </Reference>
+    <Reference Update="@(Reference)">
+      <HintPath Condition="'%(_XmlBase)' != '' and Exists('%(_XmlBase).xml') and Exists('%(_XmlBase).dll')">%(_XmlBase).dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
